@@ -1,0 +1,176 @@
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+}
+
+body {
+  background-color: #4e6e5d;
+  font-family: sans-serif;
+}
+
+ul,
+li {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+.wrapper {
+  margin: 50px auto;
+  max-width: 600px;
+  background-color: #5fdd9d;
+  border: 2px solid #3f4531;
+  border-radius: 8px;
+  padding: 30px;
+}
+.wrapper .add-task input {
+  padding: 7px;
+  width: 100%;
+  background-color: transparent;
+  font-size: 1rem;
+  caret-color: #3f4531;
+  border-bottom: 2px solid #3f4531;
+  margin-bottom: 15px;
+}
+.wrapper .add-task input::-moz-placeholder {
+  color: #3f4531;
+}
+.wrapper .add-task input::placeholder {
+  color: #3f4531;
+}
+.wrapper .add-task button {
+  padding: 10px 20px;
+  border-radius: 3px;
+  border: 1px solid #3f4531;
+  font-size: 0.9rem;
+  background-color: #91f9e5;
+  transition: all 0.3s ease;
+}
+.wrapper .add-task button:hover {
+  background-color: #4e6e5d;
+  color: white;
+}
+.wrapper .tasks {
+  color: #333;
+  margin-top: 30px;
+}
+.wrapper .tasks .search-tasks {
+  padding: 5px;
+  width: 100%;
+  background-color: transparent;
+  font-size: 0.9rem;
+  caret-color: #7e4f38;
+  border-bottom: 2px solid #7e4f38;
+  margin-bottom: 15px;
+}
+.wrapper .tasks .search-tasks::-moz-placeholder {
+  color: #7e4f38;
+}
+.wrapper .tasks .search-tasks::placeholder {
+  color: #7e4f38;
+}
+.wrapper .tasks button {
+  padding: 7px 15px;
+  background-color: #f1ab86;
+  border-radius: 3px;
+  border: 1px solid #3f4531;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+.wrapper .tasks button:hover {
+  color: white;
+  background-color: #7e4f38;
+}
+.wrapper .tasks .task-wrapper ul {
+  background-color: #4da167;
+  padding: 15px;
+  border-radius: 3px;
+}
+.wrapper .tasks .task-wrapper ul li {
+  background-color: #f1ab86;
+  padding: 13px;
+  font-size: 1rem;
+  border-radius: 3px;
+  display: flex;
+  justify-content: space-between;
+  transition: 0.2s;
+  cursor: pointer;
+}
+.wrapper .tasks .task-wrapper ul li:hover {
+  background-color: #7e4f38;
+  color: white;
+}
+.wrapper .tasks .task-wrapper ul li:hover i {
+  font-size: 1.2rem;
+  color: tomato;
+}
+.wrapper .tasks .task-wrapper ul li:not(:last-child) {
+  margin-bottom: 10px;
+}
+
+.undo-modal {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, -150%);
+  width: 100%;
+  padding: 30px;
+  background-color: #7e4f38;
+  max-width: 400px;
+  color: white;
+  border-radius: 15px;
+  border: 3px solid #3f4531;
+  display: none;
+  font-size: 1rem;
+}
+.undo-modal .undo-modal-inner {
+  display: flex;
+  justify-content: space-between;
+}
+.undo-modal .undo i {
+  font-size: 1.4rem;
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+.loader {
+  width: calc(100% - 30px);
+  padding: 5px;
+  background-color: rgba(113, 180, 113, 0.267);
+  margin-top: 10px;
+  position: relative;
+  text-align: center;
+}
+.loader::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 100%;
+  background-color: #4da167;
+  animation: loading 3s ease-in;
+  z-index: -999;
+}
+
+@keyframes loading {
+  0% {
+    right: 100%;
+  }
+  33% {
+    right: 66%;
+  }
+  66% {
+    right: 33%;
+  }
+  100% {
+    right: 0%;
+  }
+}/*# sourceMappingURL=style.css.map */

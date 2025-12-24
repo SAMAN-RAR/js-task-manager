@@ -1,0 +1,182 @@
+@import "vars";
+
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+}
+
+body {
+  background-color: $bg-color;
+  font-family: sans-serif;
+}
+
+ul,
+li {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+}
+.wrapper {
+  margin: 50px auto;
+  max-width: 600px;
+  background-color: $main-color;
+  border: 2px solid $olive;
+  border-radius: 8px;
+  padding: 30px;
+  .add-task {
+    input {
+      padding: 7px;
+      width: 100%;
+      background-color: transparent;
+      font-size: 1rem;
+      caret-color: $olive;
+      border-bottom: 2px solid $olive;
+      margin-bottom: 15px;
+      &::placeholder {
+        color: $olive;
+      }
+    }
+    button {
+      padding: 10px 20px;
+      border-radius: 3px;
+      border: 1px solid $olive;
+      font-size: 0.9rem;
+      background-color: $blue-aqua;
+      transition: all 0.3s ease;
+      &:hover {
+        background-color: $bg-color;
+        color: white;
+      }
+    }
+  }
+  .tasks {
+    color: #333;
+    margin-top: 30px;
+    .search-tasks {
+      padding: 5px;
+      width: 100%;
+      background-color: transparent;
+      font-size: 0.9rem;
+      caret-color: $dark-task-color;
+      border-bottom: 2px solid $dark-task-color;
+      margin-bottom: 15px;
+      &::placeholder {
+        color: $dark-task-color;
+      }
+    }
+
+    button {
+      padding: 7px 15px;
+      background-color: $task-color;
+      border-radius: 3px;
+      border: 1px solid $olive;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+      &:hover {
+        color: white;
+        background-color: $dark-task-color;
+      }
+    }
+
+    .task-wrapper {
+      ul {
+        background-color: $bg-color2;
+        padding: 15px;
+        border-radius: 3px;
+        li {
+          background-color: $task-color;
+          padding: 13px;
+          font-size: 1rem;
+          border-radius: 3px;
+          display: flex;
+          justify-content: space-between;
+          transition: 0.2s;
+          cursor: pointer;
+          &:hover {
+            background-color: $dark-task-color;
+            color: white;
+            i {
+              font-size: 1.2rem;
+              color: tomato;
+            }
+          }
+          &:not(:last-child) {
+            margin-bottom: 10px;
+          }
+        }
+      }
+    }
+  }
+}
+
+//undo modal
+
+.undo-modal {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, -150%);
+  width: 100%;
+  padding: 30px;
+  background-color: $dark-task-color;
+  max-width: 400px;
+  color: white;
+  border-radius: 15px;
+  border: 3px solid $olive;
+  display: none;
+  font-size: 1rem;
+
+  .undo-modal-inner {
+    display: flex;
+    justify-content: space-between;
+  }
+  .undo {
+    i {
+      font-size: 1.4rem;
+      margin-left: 15px;
+      cursor: pointer;
+    }
+  }
+}
+.loader {
+  width: calc(100% - 30px);
+  padding: 5px;
+  background-color: rgba(113, 180, 113, 0.267);
+  margin-top: 10px;
+  position: relative;
+  text-align: center;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 100%;
+    background-color: $bg-color2;
+    animation: loading 3s ease-in;
+    z-index: -999;
+  }
+}
+
+@keyframes loading {
+  0% {
+    right: 100%;
+  }
+  33% {
+    right: 66%;
+  }
+  66% {
+    right: 33%;
+  }
+  100% {
+    right: 0%;
+  }
+}

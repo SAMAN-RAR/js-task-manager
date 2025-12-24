@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <form action="" class="add-task">
+        <input type="text" placeholder="Enter new task" />
+        <button type="submit">Add Task</button>
+      </form>
+      <div class="tasks">
+        <input type="text" placeholder="Filter tasks" class="search-tasks" />
+        <div class="task-wrapper">
+          <ul></ul>
+        </div>
+        <button class="clear-all-tasks">Clear all tasks</button>
+      </div>
+    </div>
+
+    <div class="undo-modal">
+      <div class="undo-modal-inner">
+        <span class="removed-item"></span>
+        <span class="undo"><i class="fa fa-undo"></i></span>
+      </div>
+      <div class="loader">
+        <span class="timer">00:03</span>
+      </div>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
